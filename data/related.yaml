@@ -5,7 +5,7 @@ when-responsibility-becomes-optional:
   - the-cost-of-saying--its-not-my-responsibility
   - why-convenience-is-making-us-less-responsible
   - when-everyone-has-a-voice-but-nobody-takes-responsibility
-  - when-responsibility-comes-before-choice
+  - the-difference-between-rights-and-duties
 
 are-you-being-given-an-opportunity-or-being-used-as-marketing:
   - the-difference-between-being-used-and-gaining-experience
@@ -29,7 +29,7 @@ the-cost-of-saying--its-not-my-responsibility:
   - when-responsibility-becomes-optional
   - when-following-the-rules-becomes-an-excuse
   - when-everyone-has-a-voice-but-nobody-takes-responsibility
-  - why-good-people-stay-silent-when-systems-go-wrong
+  - what-accountability-actually-means
 
 the-cost-of-having-no-long-term-vision:
   - why-short-term-thinking-creates-long-term-problems
@@ -59,7 +59,7 @@ the-difference-between-being-educated-and-being-trained:
   - when-education-teaches-answers-but-not-judgment
   - when-we-stop-thinking-someone-else-thinks-for-us
   - why-young-people-need-responsibility-not-just-opportunities
-  - when-following-the-rules-becomes-an-excuse
+  - the-difference-between-knowledge-and-wisdom
 
 the-difference-between-being-used-and-gaining-experience:
   - are-you-being-given-an-opportunity-or-being-used-as-marketing
@@ -113,7 +113,7 @@ what-kind-of-society-are-we-quietly-building:
   - why-every-system-eventually-reflects-the-people-inside-it
   - the-danger-of-becoming-comfortable-with-small-failures
   - why-we-respect-success-more-than-character
-  - why-short-term-thinking-creates-long-term-problems
+  - why-civic-sense-is-not-just-about-good-manners
 
 when-ambition-stops-being-about-growth:
   - the-difference-between-confidence-and-ego
@@ -124,7 +124,7 @@ when-ambition-stops-being-about-growth:
 when-education-teaches-answers-but-not-judgment:
   - the-difference-between-being-educated-and-being-trained
   - when-we-stop-thinking-someone-else-thinks-for-us
-  - why-young-people-need-responsibility-not-just-opportunities
+  - the-difference-between-knowledge-and-wisdom
   - mahatma-phule
 
 when-everyone-has-a-voice-but-nobody-takes-responsibility:
@@ -137,7 +137,7 @@ when-following-the-rules-becomes-an-excuse:
   - when-rules-exist-but-justice-doesnt
   - when-institutions-forget-the-people-they-exist-for
   - the-cost-of-saying--its-not-my-responsibility
-  - why-every-system-eventually-reflects-the-people-inside-it
+  - what-accountability-actually-means
 
 when-institutions-forget-the-people-they-exist-for:
   - when-following-the-rules-becomes-an-excuse
@@ -239,13 +239,13 @@ why-trust-takes-years-to-build-and-minutes-to-lose:
   - the-difference-between-authority-and-creadibility
   - why-every-system-eventually-reflects-the-people-inside-it
   - why-people-avoid-difficult-conversation
-  - when-institutions-forget-the-people-they-exist-for
+  - why-integrity-matters-most-when-no-one-is-watching
 
 why-we-respect-success-more-than-character:
   - the-myth-of-self-made
   - why-competetence-is-quite
   - when-ambition-stops-being-about-growth
-  - what-kind-of-society-are-we-quietly-building
+  - why-integrity-matters-most-when-no-one-is-watching
 
 why-young-people-feel-busy-but-directionless:
   - the-difference-between-being-busy-and-being-useful
@@ -257,4 +257,40 @@ why-young-people-need-responsibility-not-just-opportunities:
   - when-responsibility-comes-before-choice
   - the-difference-between-being-used-and-gaining-experience
   - why-young-people-feel-busy-but-directionless
+  - what-children-learn-from-what-we-do
+
+the-difference-between-rights-and-duties:
+  - why-civic-sense-is-not-just-about-good-manners
+  - the-cost-of-saying--its-not-my-responsibility
+  - when-everyone-has-a-voice-but-nobody-takes-responsibility
+  - what-accountability-actually-means
+
+why-integrity-matters-most-when-no-one-is-watching:
+  - why-trust-takes-years-to-build-and-minutes-to-lose
+  - what-accountability-actually-means
+  - why-we-respect-success-more-than-character
+  - the-difference-between-authority-and-creadibility
+
+the-difference-between-knowledge-and-wisdom:
   - the-difference-between-being-educated-and-being-trained
+  - when-education-teaches-answers-but-not-judgment
+  - when-we-stop-thinking-someone-else-thinks-for-us
+  - the-difference-between-confidence-and-ego
+
+why-civic-sense-is-not-just-about-good-manners:
+  - the-difference-between-rights-and-duties
+  - the-cost-of-saying--its-not-my-responsibility
+  - what-children-learn-from-what-we-do
+  - what-kind-of-society-are-we-quietly-building
+
+what-accountability-actually-means:
+  - the-cost-of-saying--its-not-my-responsibility
+  - when-following-the-rules-becomes-an-excuse
+  - when-leadership-becomes-about-being-seen
+  - why-integrity-matters-most-when-no-one-is-watching
+
+what-children-learn-from-what-we-do:
+  - why-civic-sense-is-not-just-about-good-manners
+  - why-young-people-need-responsibility-not-just-opportunities
+  - when-education-teaches-answers-but-not-judgment
+  - why-integrity-matters-most-when-no-one-is-watching
