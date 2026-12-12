@@ -1,123 +1,144 @@
 /* =========================
-   RUTANSH — EDITED CLEAN CSS
-   Concise, duplicate rules removed
+   RUTANSH
+   Light by default, dark when the reader's device is set to dark.
+   Palette from the logo: ink, white, terracotta.
    ========================= */
 
-/* Color system */
 :root{
-  --bg-main:#0f1b1f;
-  --text-primary:#eaeaea;
-  --text-secondary:#b8b8b8;
-  --text-muted:#8f8f8f;
-  --accent:#c9a24d;
+  --bg:#ffffff;
+  --surface:#f4f5f7;
+  --text:#1b1f2a;
+  --text-2:#3a4256;
+  --muted:#667085;
+  --accent:#c8553d;
+  --line:rgba(27,31,42,.12);
+  --bar:rgba(255,255,255,.88);
+  --serif:Cambria,Georgia,"Times New Roman",serif;
+  --body:Georgia,Cambria,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14171f;
+    --surface:#1b1f2a;
+    --text:#eceef2;
+    --text-2:#c3c8d2;
+    --muted:#8f97a6;
+    --accent:#e27d62;
+    --line:rgba(255,255,255,.12);
+    --bar:rgba(20,23,31,.88);
+  }
 }
 
-/* Reset */
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.75;-webkit-font-smoothing:antialiased}
 
-/* Base */
-body{font-family:Georgia,"Times New Roman",serif;background:var(--bg-main);color:var(--text-primary);line-height:1.75;-webkit-font-smoothing:antialiased}
+/* ---------- Top bar ---------- */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 28px;background:var(--bar);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line);transition:transform .25s ease}
+.site-header.nav-hidden{transform:translateY(-100%)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand svg{width:34px;height:34px;display:block;transition:transform .25s ease}
+.brand:hover svg{transform:rotate(-6deg) scale(1.05)}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:1.3rem;letter-spacing:-.01em}
+.brand-name i{font-style:normal;color:var(--accent)}
+.site-header nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-size:.95rem;position:relative;padding:6px 0;transition:color .2s ease}
+.site-header nav a::after{content:"";position:absolute;left:0;bottom:2px;height:1.5px;width:0;background:var(--accent);transition:width .25s ease}
+.site-header nav a:hover{color:var(--text)}
+.site-header nav a:hover::after{width:100%}
 
-nav{position:fixed;top:32px;right:32px;font-size:.9rem;opacity:.95;transition:transform .25s ease, opacity .2s ease;z-index:1000}
-nav.nav-hidden{transform:translateY(-120%)}
-nav a{margin-left:20px;text-decoration:none;color:var(--text-muted)}
-nav a:hover{color:var(--text-primary)}
+main{max-width:720px;margin:112px auto 80px;padding:0 24px;animation:rise .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* Make nav less obtrusive on small screens and provide a background */
-@media (max-width: 768px){
-  nav{left:0;right:0;top:0;padding:10px 16px;background:rgba(15,27,31,0.9);display:flex;justify-content:center}
-  nav a{margin:0 12px}
-}
-
-main{max-width:720px;margin:120px auto 80px;padding:0 24px}
-
-/* Headings */
-h1{font-size:2.8rem;font-weight:600;letter-spacing:-.02em;margin-bottom:1.2rem;color:var(--text-primary)}
-h2{font-size:1.6rem;font-weight:500;margin:3rem 0 1rem;color:var(--text-primary)}
-h3{font-size:1.2rem;font-weight:500;margin:2.4rem 0 .8rem;color:var(--text-primary)}
-
-p{font-size:1.05rem;margin-bottom:1.6rem;color:var(--text-secondary)}
-strong{font-weight:600;color:var(--text-primary)}
-
-/* Article */
-article header{margin-bottom:3rem}
-article header p{font-size:.95rem;color:var(--text-muted)}
-.article-content p{font-size:1.05rem;line-height:1.85;margin-bottom:1.7rem;color:var(--text-secondary)}
-.article-content ul{margin-left:1.2rem;margin-bottom:1.6rem}
-.article-content li{margin-bottom:.6rem}
-
-/* Links */
+/* ---------- Type ---------- */
+h1,h2,h3{font-family:var(--serif);line-height:1.25;color:var(--text)}
+h1{font-size:2.8rem;font-weight:700;letter-spacing:-.02em;margin-bottom:1.2rem;text-wrap:balance}
+h2{font-size:1.6rem;font-weight:600;margin:3rem 0 1rem}
+h3{font-size:1.2rem;font-weight:600;margin:2.4rem 0 .8rem}
+p{font-size:1.05rem;margin-bottom:1.6rem;color:var(--text-2)}
+strong{font-weight:700;color:var(--text)}
 a{color:var(--accent)}
 a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 
-/* Footer */
-footer{text-align:center;margin-bottom:40px;font-size:.8rem;color:var(--text-muted)}
-.article-date{font-size:.9rem;color:var(--text-muted);margin-bottom:1.5rem}
+/* ---------- Article ---------- */
+article header{margin-bottom:3rem}
+.article-date{font-size:.9rem;color:var(--muted);margin-bottom:1.5rem}
+.article-summary{font-size:1.05rem;color:var(--muted)}
+.article-content p{font-size:1.1rem;line-height:1.85;margin-bottom:1.7rem}
+.article-content ul{margin-left:1.2rem;margin-bottom:1.6rem}
+.article-content li{margin-bottom:.6rem;color:var(--text-2)}
+.article-content h2.h-section{font-size:1.3rem;font-weight:600;margin:2.6rem 0 .8rem}
+.meta-sep{margin:0 .45rem;opacity:.6}
 
-/* Home page */
-.home-hero{max-width:720px;margin:4rem auto 3rem;text-align:center;margin-bottom:3.5rem}
-.site-title{font-size:3rem;font-weight:600;letter-spacing:-.02em}
-.tagline{opacity:.75;margin-top:1rem;font-size:1.05rem;color:#777;line-height:1.6}
-
-.latest{max-width:720px;margin:4rem auto;margin-top:2.5rem}
-.latest h2{font-size:1.4rem;margin-bottom:1.5rem;border-bottom:1px solid #ddd;padding-bottom:.5rem}
-
-.entry{margin-bottom:2.2rem}
-.entry-title a,.entry h3 a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s ease,border-color .2s ease}
-.entry-title a:hover,.entry h3 a:hover{border-bottom-color:currentColor;color:#b08968}
-
-.summary{color:#666;margin:.4rem 0;line-height:1.6}
-.date{font-size:.85rem;color:#999}
-
-.home-footer{max-width:720px;margin:5rem auto 3rem;text-align:center;font-size:.9rem;color:#888}
-
-/* SEO: article section headings are h2 but keep the original h3 look */
-.article-content h2.h-section{font-size:1.2rem;font-weight:500;margin:2.4rem 0 .8rem;color:var(--text-primary)}
-
-/* Related articles and FAQ (uses the existing colour variables) */
-.article-extra{margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08)}
-.article-extra h2{font-size:1.2rem;font-weight:500;margin:0 0 1.2rem;color:var(--text-primary)}
-.related-list{list-style:none}
+.article-extra{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--line)}
+.article-extra h2{font-size:1.2rem;margin:0 0 1.2rem}
+.related-list{list-style:none;margin:0}
 .related-list li{margin-bottom:1.2rem}
-.related-list a{color:var(--text-primary);text-decoration:none;border-bottom:1px solid transparent}
+.related-list a{color:var(--text);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s ease,border-color .2s ease}
 .related-list a:hover{border-bottom-color:currentColor;color:var(--accent)}
-.related-list p{font-size:.95rem;margin:.3rem 0 0;color:var(--text-muted)}
+.related-list p{font-size:.95rem;margin:.3rem 0 0;color:var(--muted)}
 .faq-item{margin-bottom:1.6rem}
 .faq-item h3{font-size:1.05rem;margin:0 0 .4rem}
 .faq-item p{margin-bottom:0}
 .article-back{margin-top:2.5rem;font-size:.95rem}
 
-/* =========================
-   Readability refinements (same colours, tighter rhythm)
-   ========================= */
+/* Reading progress bar: pure CSS, only where the browser supports it */
+.progress{display:none}
+@supports (animation-timeline: scroll()){
+  .progress{display:block;position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;
+    transform:scaleX(0);z-index:1100;animation:grow linear both;animation-timeline:scroll(root)}
+  @keyframes grow{to{transform:scaleX(1)}}
+}
 
-/* Headings: paragraph line-height (1.75) made multi-line titles very tall */
-h1,h2,h3,.site-title{line-height:1.25}
-h1{text-wrap:balance}
+/* ---------- Home ---------- */
+.home-hero{margin:3.5rem auto 3.5rem;text-align:left}
+.hero-mark{width:84px;height:84px;display:block;margin-bottom:1.6rem;border-radius:20px;box-shadow:0 10px 30px rgba(27,31,42,.18)}
+.site-title{font-size:3.4rem;font-weight:700;letter-spacing:-.025em;margin-bottom:.8rem}
+.site-title i{font-style:normal;color:var(--accent)}
+.tagline{margin:0;font-size:1.2rem;color:var(--muted);line-height:1.6}
 
-/* Home: muted text uses the site's own muted tone instead of light-theme greys */
-.tagline{opacity:1;color:var(--text-muted)}
-.summary{color:var(--text-muted)}
-.date{color:var(--text-muted)}
-.latest h2{border-bottom-color:rgba(255,255,255,.12)}
-.entry-title{margin-bottom:.5rem}
-.all-articles{margin-top:1rem;font-size:1rem}
+.latest{margin:3rem auto}
+.latest h2{font-size:1.1rem;margin:0 0 1.6rem;padding-bottom:.6rem;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.08em;font-family:var(--body);font-weight:600;color:var(--muted)}
+.entry{margin-bottom:2rem;padding:1rem 1.2rem;margin-left:-1.2rem;margin-right:-1.2rem;border-radius:14px;transition:background .25s ease,transform .25s ease}
+.entry:hover{background:var(--surface);transform:translateY(-2px)}
+.entry-title{font-size:1.35rem;margin:0 0 .4rem}
+.entry-title a{color:var(--text);text-decoration:none}
+.entry:hover .entry-title a{color:var(--accent)}
+.summary{color:var(--muted);margin:.3rem 0 .5rem;line-height:1.6;font-size:1rem}
+.date{font-size:.85rem;color:var(--muted);margin:0}
+.all-articles{margin-top:1.2rem;font-size:1rem}
+.home-footer{margin:4rem auto 2rem;text-align:left;font-size:.95rem;color:var(--muted)}
 
-/* Reading time next to the date */
-.meta-sep{margin:0 .45rem;opacity:.6}
+/* ---------- Archive list ---------- */
+.list-intro{margin-bottom:3rem;color:var(--muted)}
+.list-item{margin-bottom:2.2rem}
+.list-item h2{font-size:1.4rem;margin:0 0 .4rem}
+.list-item h2 a{text-decoration:none;color:var(--text)}
+.list-item h2 a:hover{color:var(--accent)}
+.list-item p{font-size:.98rem;color:var(--muted);margin:0}
 
-/* Keyboard focus is visible */
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+/* ---------- Footer ---------- */
+footer{text-align:center;margin:0 0 40px;font-size:.85rem;color:var(--muted)}
 
-/* Phones */
+/* ---------- Phones ---------- */
 @media (max-width: 600px){
-  main{margin-top:96px;padding:0 20px}
+  .site-header{padding:10px 16px}
+  .brand svg{width:30px;height:30px}
+  .brand-name{font-size:1.15rem}
+  .site-header nav a{margin-left:14px;font-size:.9rem}
+  main{margin-top:88px;padding:0 20px}
   h1{font-size:2rem;margin-bottom:1rem}
-  .site-title{font-size:2.4rem}
-  .home-hero{margin:2.5rem auto 2.5rem}
   h2{font-size:1.4rem;margin-top:2.4rem}
-  .latest{margin-top:1.5rem}
-  .latest h2{font-size:1.25rem}
-  nav a{padding:8px 4px}
-  .article-content p{font-size:1.06rem;line-height:1.8}
+  .site-title{font-size:2.6rem}
+  .hero-mark{width:68px;height:68px}
+  .home-hero{margin:2rem auto 2.4rem}
+  .article-content p{font-size:1.08rem;line-height:1.8}
+  .entry{margin-left:-.6rem;margin-right:-.6rem;padding:.9rem .6rem}
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }

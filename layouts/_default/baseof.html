@@ -18,17 +18,26 @@
   {{ partial "seo.html" . }}
 
   <link rel="stylesheet" href="{{ "css/main.css" | relURL }}?v={{ os.ReadFile "static/css/main.css" | md5 | strings.Truncate 8 "" }}">
-  <link rel="icon" type="image/jpeg" href="/images/rutansh-logo.svg.jpeg">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   {{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
 
 </head>
 
 <body>
-  <nav>
-    <a href="/">Rutansh</a>
-    <a href="/articles/">Articles</a>
-    <a href="/about/">About</a>
-  </nav>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Rutansh, home">
+      {{ partial "logo.html" (dict "class" "") }}
+      <span class="brand-name">Rutansh<i>.</i></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/articles/">Articles</a>
+      <a href="/about/">About</a>
+    </nav>
+  </header>
 
   <main>
     {{ block "main" . }}{{ end }}
@@ -41,7 +50,7 @@
   <script>
   (function(){
     var lastScroll = 0;
-    var nav = document.querySelector('nav');
+    var nav = document.querySelector('.site-header');
     if(!nav) return;
     window.addEventListener('scroll', function(){
       var current = window.pageYOffset || document.documentElement.scrollTop;
